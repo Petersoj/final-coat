@@ -16,6 +16,7 @@ description = "An Error Prone plugin check for `final` keyword usage on effectiv
 java {
     sourceCompatibility = VERSION_25
     targetCompatibility = VERSION_25
+    withJavadocJar()
     withSourcesJar()
 }
 
@@ -34,6 +35,10 @@ tasks.withType(JavaCompile::class).configureEach {
             "--add-exports=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED",
             "--add-exports=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED",
             "--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED"))
+}
+
+tasks.withType(Javadoc::class) {
+    isFailOnError = false
 }
 
 val jreleaserMavenRepositoryDirectory = layout.buildDirectory.dir("jreleaser-staging")
