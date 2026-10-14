@@ -5,17 +5,17 @@ import org.jreleaser.model.Active.NEVER
 plugins {
     `java-library`
     `maven-publish`
-    id("com.github.ben-manes.versions") version "0.54.0"
-    id("org.jreleaser") version "1.24.0"
+    id("io.github.ben-manes.versions") version "0.66.0"
+    id("org.jreleaser") version "1.26.0"
 }
 
 group = "net.jacobpeterson"
 version = "1.2.3"
+description = "An Error Prone plugin check for `final` keyword usage on effectively final variables."
 
 java {
     sourceCompatibility = VERSION_25
     targetCompatibility = VERSION_25
-    withJavadocJar()
     withSourcesJar()
 }
 
@@ -25,19 +25,15 @@ repositories {
 
 dependencies {
     annotationProcessor("com.google.auto.service:auto-service:1.1.1")
-    implementation("com.google.errorprone:error_prone_core:2.49.0")
+    implementation("com.google.errorprone:error_prone_core:2.50.0")
 }
 
-tasks.withType(JavaCompile::class) {
-    options.compilerArgs.addAll(setOf(
+tasks.withType(JavaCompile::class).configureEach {
+    options.compilerArgs.addAll(listOf(
             "--add-exports=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED",
             "--add-exports=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED",
             "--add-exports=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED",
             "--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED"))
-}
-
-tasks.withType(Javadoc::class) {
-    isFailOnError = false
 }
 
 val jreleaserMavenRepositoryDirectory = layout.buildDirectory.dir("jreleaser-staging")
@@ -46,8 +42,8 @@ publishing {
     publications.create("jreleaser", MavenPublication::class) {
         from(components["java"])
         pom {
-            name = artifactId
-            description = "An Error Prone plugin check for `final` keyword usage on effectively final variables."
+            name = provider { artifactId }
+            description = provider { project.description }
             url = "https://github.com/Petersoj/final-coat"
             inceptionYear = "2025"
             licenses {
@@ -85,7 +81,7 @@ jreleaser {
                 create("sonatype") {
                     active = ALWAYS
                     url = "https://central.sonatype.com/api/v1/publisher"
-                    stagingRepository(jreleaserMavenRepositoryDirectory.get())
+                    stagingRepositories.add(jreleaserMavenRepositoryDirectory.map { it.asFile.path })
                     skipPublicationCheck = true
                 }
             }
@@ -97,7 +93,4 @@ jreleaser {
         }
     }
 }
-
-tasks.jreleaserFullRelease {
-    mustRunAfter(tasks.build)
-}
+tasks.jreleaserFullRelease.configure { dependsOn(tasks.build, tasks.publish) }

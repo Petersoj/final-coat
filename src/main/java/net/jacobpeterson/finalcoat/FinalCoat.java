@@ -38,11 +38,11 @@ public class FinalCoat extends BugChecker implements VariableTreeMatcher {
             final var treePathParent = treePath.getParentPath();
             if (treePathParent != null) {
                 final var treePathParentKind = treePathParent.getLeaf().getKind();
-                // `final` keyword cannot be applied to lambda expression variables.
+                // `final` keyword cannot be applied to lambda expression variables
                 if (treePathParentKind == LAMBDA_EXPRESSION) {
                     return NO_MATCH;
                 }
-                // `final` keyword on interface methods.
+                // `final` keyword on interface methods
                 if (treePathParentKind == METHOD && treePathParent.getParentPath().getLeaf().getKind() == INTERFACE) {
                     return match(tree);
                 }
