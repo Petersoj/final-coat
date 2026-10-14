@@ -19,7 +19,7 @@ dependencies {
     errorprone("net.jacobpeterson:final-coat:1.3.0")
 }
 // ...
-tasks.withType(JavaCompile::class) {
+tasks.withType(JavaCompile::class).configureEach {
     options.errorprone {
         check("FinalCoat", WARN)
     }
@@ -34,7 +34,7 @@ dependencies {
     errorprone "net.jacobpeterson:final-coat:1.3.0"
 }
 // ...
-tasks.withType(JavaCompile) {
+tasks.withType(JavaCompile).configureEach {
     options.errorprone {
         check("FinalCoat", WARN)
     }
