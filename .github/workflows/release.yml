@@ -18,7 +18,7 @@ jobs:
           cache: gradle
           cache-dependency-path: gradle/wrapper/gradle-wrapper.properties
       - name: Gradle Full Release
-        run: ./gradlew clean jreleaserFullRelease --no-daemon --no-configuration-cache
+        run: ./gradlew clean build jreleaserFullRelease --no-daemon --no-configuration-cache
         env:
           JRELEASER_GPG_PASSPHRASE: ${{ secrets.JRELEASER_GPG_PASSPHRASE }}
           JRELEASER_GPG_PUBLIC_KEY: ${{ secrets.JRELEASER_GPG_PUBLIC_KEY }}

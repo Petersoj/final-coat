@@ -5,8 +5,7 @@ import org.jreleaser.model.Active.NEVER
 plugins {
     `java-library`
     `maven-publish`
-    id("io.github.ben-manes.versions") version "0.66.0"
-    id("org.jreleaser") version "1.26.0"
+    id("org.jreleaser") version "1.27.0"
 }
 
 group = "net.jacobpeterson"
@@ -26,7 +25,7 @@ repositories {
 
 dependencies {
     annotationProcessor("com.google.auto.service:auto-service:1.1.1")
-    implementation("com.google.errorprone:error_prone_core:2.50.0")
+    implementation("com.google.errorprone:error_prone_core:2.54.0")
 }
 
 tasks.withType(JavaCompile::class).configureEach {
@@ -98,4 +97,5 @@ jreleaser {
         }
     }
 }
+
 tasks.jreleaserFullRelease.configure { dependsOn(tasks.build, tasks.publish) }
