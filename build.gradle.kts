@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "net.jacobpeterson"
-version = "1.3.0"
+version = "1.3.1"
 description = "An Error Prone plugin check for `final` keyword usage on effectively final variables."
 
 java {
